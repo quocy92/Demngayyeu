@@ -6,33 +6,39 @@
   <title>Kỷ Niệm</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #fdf2f8; color: #333; padding: 20px 16px 88px; min-height: 100vh; }
-    h1 { text-align: center; color: #db2777; font-size: 24px; margin-bottom: 18px; }
-    .card-form { background: #fff; padding: 16px; border-radius: 16px; box-shadow: 0 4px 12px rgba(219, 39, 119, 0.08); margin-bottom: 16px; }
+    body { background: #fffbeb; color: #333; padding: 20px 16px 88px; min-height: 100vh; }
+    .header { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .logo-badge { width: 40px; height: 40px; border-radius: 50%; background: #F5B400; display: flex; align-items: center; justify-content: center; border: 2px solid #562402; }
+    h1 { color: #562402; font-size: 22px; }
+    .card-form { background: #fff; padding: 16px; border-radius: 16px; box-shadow: 0 4px 12px rgba(86, 36, 2, 0.08); margin-bottom: 16px; }
     .input-group { margin-bottom: 12px; }
-    .input-group label { display: block; font-size: 13px; color: #666; margin-bottom: 4px; font-weight: 500; }
-    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #fbcfe8; border-radius: 10px; font-size: 15px; outline: none; background: #fffafb; }
-    input:focus, textarea:focus { border-color: #db2777; }
-    button.btn-add { width: 100%; padding: 12px; background: #db2777; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; }
-    .backup-bar { display: flex; gap: 8px; margin-bottom: 16px; }
-    .backup-bar button { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #f472b6; background: #fff; color: #be185d; font-weight: 600; font-size: 13px; }
+    .input-group label { display: block; font-size: 13px; color: #562402; margin-bottom: 4px; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #fcd34d; border-radius: 10px; font-size: 15px; outline: none; background: #fffdf5; }
+    button.btn-add { width: 100%; padding: 12px; background: #F5B400; color: #562402; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; }
     .list { display: flex; flex-direction: column; gap: 12px; }
-    .item { background: #fff; padding: 16px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 5px solid #db2777; }
+    .item { background: #fff; padding: 16px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 5px solid #F5B400; }
     .item-left { display: flex; align-items: center; gap: 12px; }
     .icon { font-size: 28px; }
     .info h3 { font-size: 16px; color: #1f2937; margin-bottom: 2px; }
     .info p { font-size: 13px; color: #6b7280; }
     .item-right { text-align: right; }
-    .days { font-size: 20px; font-weight: 700; color: #db2777; }
+    .days { font-size: 20px; font-weight: 700; color: #C2185B; }
     .days-label { font-size: 11px; color: #9ca3af; display: block; }
-    .btn-del { margin-top: 6px; background: none; border: none; color: #ef4444; font-size: 12px; }
+    .actions { margin-top: 6px; display: flex; gap: 8px; justify-content: flex-end; }
+    .btn-pin { background: #fef3c7; border: none; color: #562402; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; }
+    .btn-del { background: none; border: none; color: #ef4444; font-size: 11px; }
     .empty { text-align: center; color: #9ca3af; padding: 30px 0; font-size: 14px; }
-    #backupBox { display: none; margin-bottom: 16px; }
-    #backupBox textarea { height: 110px; font-size: 12px; margin-bottom: 8px; }
   </style>
 </head>
 <body>
-  <h1>Kỷ Niệm Của Mình</h1>
+  <div class="header">
+    <div class="logo-badge">
+      <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+        <path d="M32 54C32 54 10 39 10 24C10 16 16 11 23 11C28 11 31 15 32 19C33 15 36 11 41 11C48 11 54 16 54 24C54 39 32 54 32 54Z" stroke="#562402" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>Kỷ Niệm Của Mình</h1>
+  </div>
 
   <div class="card-form">
     <div class="input-group">
@@ -57,16 +63,6 @@
     <button class="btn-add" onclick="addEvent()">+ Lưu Kỷ Niệm</button>
   </div>
 
-  <div class="backup-bar">
-    <button onclick="toggleBackup('export')">Sao lưu JSON</button>
-    <button onclick="toggleBackup('import')">Khôi phục JSON</button>
-  </div>
-
-  <div id="backupBox" class="card-form">
-    <textarea id="backupText" placeholder="Dán JSON vào đây để khôi phục..."></textarea>
-    <button class="btn-add" id="backupActionBtn" onclick="applyImport()">Áp dụng</button>
-  </div>
-
   <div class="list" id="eventList"></div>
 
   <script>
@@ -87,6 +83,16 @@
 
     function save() {
       localStorage.setItem('kyniem_data', JSON.stringify(events));
+    }
+
+    function pinWidget(i) {
+      const ev = events[i];
+      if (!ev) return;
+      if (window.AndroidWidget && typeof window.AndroidWidget.setPinnedEvent === 'function') {
+        window.AndroidWidget.setPinnedEvent(ev.title, ev.date, ev.icon);
+      } else {
+        alert('Đã chọn ghim: ' + ev.title);
+      }
     }
 
     function render() {
@@ -111,7 +117,10 @@
             <div class="item-right">
               <div class="days">${dayText}</div>
               <span class="days-label">${subText}</span>
-              <button class="btn-del" onclick="deleteEvent(${i})">Xóa</button>
+              <div class="actions">
+                <button class="btn-pin" onclick="pinWidget(${i})">Ghim Widget</button>
+                <button class="btn-del" onclick="deleteEvent(${i})">Xóa</button>
+              </div>
             </div>
           </div>
         `;
@@ -123,8 +132,12 @@
       const date = document.getElementById('date').value;
       const icon = document.getElementById('icon').value;
       if (!title || !date) return alert('Nhập tên và chọn ngày nhé.');
-      events.unshift({ title, date, icon });
+      const newEv = { title, date, icon };
+      events.unshift(newEv);
       save();
+      if (window.AndroidWidget && typeof window.AndroidWidget.setPinnedEvent === 'function') {
+        window.AndroidWidget.setPinnedEvent(title, date, icon);
+      }
       document.getElementById('title').value = '';
       render();
     }
@@ -134,37 +147,6 @@
         events.splice(i, 1);
         save();
         render();
-      }
-    }
-
-    function toggleBackup(mode) {
-      const box = document.getElementById('backupBox');
-      const area = document.getElementById('backupText');
-      const btn = document.getElementById('backupActionBtn');
-      box.style.display = 'block';
-      if (mode === 'export') {
-        area.value = JSON.stringify(events, null, 2);
-        btn.textContent = 'Copy JSON';
-        btn.onclick = () => {
-          navigator.clipboard?.writeText(area.value);
-          alert('Đã copy dữ liệu sao lưu.');
-        };
-      } else {
-        area.value = '';
-        btn.textContent = 'Khôi phục dữ liệu';
-        btn.onclick = () => {
-          try {
-            const parsed = JSON.parse(area.value);
-            if (!Array.isArray(parsed)) throw new Error();
-            events = parsed;
-            save();
-            render();
-            box.style.display = 'none';
-            alert('Khôi phục thành công.');
-          } catch {
-            alert('JSON không hợp lệ.');
-          }
-        };
       }
     }
 
